@@ -1,0 +1,323 @@
+/*==============================================================
+// CSS COMPLETO: TEMA GRECIA ANTIGUA (DORADO, CREMA, BLANCO)
+//==============================================================*/
+
+/* PALETA DE COLORES Y FUENTES */
+:root {
+    --color-gold: #A3895D;      /* Dorado Antiguo (Énfasis) */
+    --color-cream: #F4EAD4;     /* Crema (Fondo de Paneles) */
+    --color-white: #FFFFFF;     /* Blanco (Texto principal) */
+    --color-black: #1E1E1E;     /* Negro (Fondo de Página) */
+    --color-shadow: #333333;    /* Sombra para profundidad */
+    
+    --font-title: 'Cinzel', serif; /* Monumental para títulos */
+    --font-body: 'Lora', serif; /* Clásica y fluida para el cuerpo */
+}
+
+body {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+}
+
+/* --------------------------------------------------
+// 1. SIDEBAR (Menú Desplegable)
+// --------------------------------------------------*/
+
+.classic-sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 200;
+    top: 0;
+    left: 0;
+    background-color: var(--color-cream);
+    overflow-x: hidden;
+    padding-top: 60px;
+    transition: 0.5s;
+    border-right: 5px solid var(--color-gold);
+}
+
+.classic-sidebar a {
+    padding: 10px 15px 10px 30px;
+    text-decoration: none;
+    font-size: 1em;
+    color: var(--color-black);
+    display: block;
+    transition: 0.3s;
+    font-family: var(--font-title);
+    font-weight: 700;
+}
+
+.classic-sidebar a:hover {
+    color: var(--color-gold);
+    background-color: var(--color-shadow);
+}
+
+.close-btn-classic {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 30px;
+    color: var(--color-gold);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.sidebar-logo {
+    font-family: var(--font-title);
+    font-size: 2.2em;
+    text-align: center;
+    color: var(--color-gold);
+    margin-bottom: 5px;
+}
+
+.sidebar-motto {
+    text-align: center;
+    color: var(--color-shadow);
+    font-size: 0.9em;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed var(--color-shadow);
+    padding-bottom: 10px;
+}
+
+/* Contenido Principal con transición al abrir el menú */
+.main-content-classic {
+    transition: margin-left .5s;
+    padding: 20px;
+}
+
+.open-btn-classic {
+    font-size: 16px;
+    cursor: pointer;
+    background-color: var(--color-gold);
+    color: var(--color-black);
+    padding: 10px 15px;
+    border: 2px solid var(--color-black);
+    border-radius: 3px;
+    margin-right: 20px;
+    font-family: var(--font-title);
+}
+
+
+/* --------------------------------------------------
+// 2. CABECERA Y LEMA
+// --------------------------------------------------*/
+
+.page-header-classic {
+    background-color: var(--color-cream);
+    padding: 20px 30px;
+    border-bottom: 5px double var(--color-gold);
+    box-shadow: 0 5px 15px var(--color-shadow);
+    margin-bottom: 30px;
+    color: var(--color-black);
+}
+
+.header-title {
+    font-family: var(--font-title);
+    font-size: 2.5em;
+    color: var(--color-black);
+    margin: 10px 0;
+    display: inline-block;
+}
+
+.header-motto {
+    font-family: var(--font-body);
+    font-style: italic;
+    color: var(--color-gold);
+    font-weight: 600;
+    font-size: 1.1em;
+    margin: 5px 0 0;
+}
+
+
+/* --------------------------------------------------
+// 3. CUADRÍCULA DE CONTENIDO (NUEVA DISPOSICIÓN)
+// --------------------------------------------------*/
+
+.classic-content-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* Nueva estructura: 3 columnas, diferentes tamaños y alturas */
+    display: grid;
+    grid-template-columns: 1fr 2fr; 
+    grid-template-rows: auto auto; 
+    grid-template-areas: 
+        "mission history"  /* Fila 1: Misión (pequeño) vs Historia (grande) */
+        "carousel history" /* Fila 2: Carrusel (debajo de Misión) vs Historia (sigue grande) */
+        "activities activities"; /* Fila 3: Bachilleratos (ancho completo) */
+    gap: 30px;
+    padding-top: 20px;
+}
+
+@media (max-width: 992px) {
+    .classic-content-grid {
+        /* Pila en móvil */
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "history"
+            "mission"
+            "carousel"
+            "activities";
+    }
+}
+
+/* --- Estilo General de Paneles --- */
+
+.classic-box {
+    background-color: var(--color-cream);
+    color: var(--color-black);
+    padding: 30px;
+    border: 1px solid var(--color-gold);
+    border-radius: 5px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4); /* Sombra para profundidad */
+}
+
+.box-title-classic {
+    font-family: var(--font-title);
+    font-size: 1.6em;
+    color: var(--color-gold);
+    border-bottom: 2px solid var(--color-gold);
+    padding-bottom: 8px;
+    margin-top: 0;
+}
+
+.classic-divider {
+    border: 0;
+    height: 1px;
+    background-color: var(--color-shadow);
+    margin-bottom: 15px;
+}
+
+.highlight-classic {
+    color: var(--color-gold);
+    font-weight: 600;
+}
+
+/* Asignación de áreas y formas */
+.mission-box-classic { 
+    grid-area: mission; 
+    min-height: 250px;
+}
+.history-box-classic { 
+    grid-area: history; 
+    min-height: 600px; /* Grande y largo */
+}
+.activities-box-classic { 
+    grid-area: activities; 
+}
+
+
+.academic-list-classic {
+    list-style: none;
+    padding-left: 0;
+}
+
+.academic-list-classic li {
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 3px solid var(--color-gold);
+}
+
+
+/* --------------------------------------------------
+// 4. CARRUSEL (Ajustes de Imagen y Contenedor)
+// --------------------------------------------------*/
+
+.carousel-container-classic {
+    grid-area: carousel;
+    background-color: var(--color-shadow); /* Fondo oscuro para el contraste de la imagen */
+    padding: 10px;
+    border: 3px solid var(--color-gold);
+    overflow: hidden;
+    min-height: 300px; /* Recuadro pequeño */
+    position: relative;
+    /* Para centrar el track */
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+}
+
+.carousel-track-classic {
+    display: flex;
+    transition: transform 0.7s ease-in-out;
+    height: 100%;
+    width: 100%;
+}
+
+.slide-frame-classic {
+    min-width: 100%;
+    width: 100%;
+    height: 100%;
+    /* CLAVE: Ajusta la imagen completa sin zoom y la centra */
+    object-fit: contain; 
+    display: block;
+}
+
+.carousel-caption-classic {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    background-color: rgba(163, 137, 93, 0.7); /* Dorado transparente */
+    color: var(--color-white);
+    padding: 8px 0;
+    font-size: 0.9em;
+    font-style: italic;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+
+/* --------------------------------------------------
+// 5. CONTACTO Y FOOTER
+// --------------------------------------------------*/
+
+.contact-info-classic {
+    max-width: 1200px;
+    margin: 40px auto 20px;
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid var(--color-gold);
+    color: var(--color-cream);
+}
+
+.contact-data-classic {
+    color: var(--color-gold);
+    font-size: 1.5em;
+    font-weight: bold;
+    font-family: var(--font-title);
+}
+
+.site-footer-classic {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 15px 0;
+    color: #999;
+    border-top: 1px dashed var(--color-gold);
+    font-size: 0.8em;
+}
+
+.go-top-btn-classic {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--color-gold);
+    color: var(--color-black);
+    padding: 10px 15px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.5em;
+    box-shadow: 0 0 10px var(--color-gold);
+    transition: background-color 0.3s;
+}
+
+.go-top-btn-classic:hover {
+    background-color: var(--color-cream);
+}
